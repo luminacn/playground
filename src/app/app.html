@@ -73,4 +73,59 @@
   <div class="px-8">
     <lumina-skeleton class="h-[125px] w-[466px] rounded-xl" />
   </div>
+  <h1 luminaH1>The Future of Angular</h1>
+  <p luminaLead>A deep dive into Signals, Standalone Components, and the Lumina Design System.</p>
+
+  <h2 luminaH2>The Evolution</h2>
+  <p luminaP>
+    Traditional change detection was good, but <code luminaCode>Signals</code>
+    are better. They provide granular updates to the DOM without checking the entire tree.
+  </p>
+
+  <blockquote luminaBlockquote>"Performance is not just a feature; it's a foundation."</blockquote>
+
+  <h3 luminaH3>Key Benefits</h3>
+  <p luminaP>
+    By embracing these new primitives, developers can build faster, more responsive applications
+    with less boilerplate.
+  </p>
+  <!-- Unordered List -->
+  <h4 luminaH4>Prerequisites</h4>
+  <ul luminaUl>
+    <li>Basic knowledge of TypeScript</li>
+    <li>Angular 19 or higher</li>
+    <li>Tailwind CSS v4</li>
+  </ul>
+
+  <!-- Simple Data Table -->
+  <table luminaTable>
+    <thead>
+      <tr>
+        <th luminaTh>Feature</th>
+        <th luminaTh>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td luminaTd>Signals</td>
+        <td luminaTd>Stable</td>
+      </tr>
+      <tr>
+        <td luminaTd>Zoneless</td>
+        <td luminaTd>Experimental</td>
+      </tr>
+    </tbody>
+  </table>
+  <textarea luminaTextarea placeholder="Type your message..." class="max-w-md"></textarea>
+  <section luminaSection class="bg-slate-50">
+    <lumina-container>
+      <h2 luminaH2>Section Title</h2>
+      <p luminaP>This content now has proper vertical breathing room.</p>
+    </lumina-container>
+  </section>
+  <div class="w-full max-w-2xl">
+    <lumina-aspect-ratio [ratio]="16 / 9">
+      <img src="landscape.jpg" alt="Hero" class="rounded-lg border" />
+    </lumina-aspect-ratio>
+  </div>
 </main>

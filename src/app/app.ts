@@ -20,6 +20,28 @@ import {
   LuminaCardTitleComponent,
 } from './components/ui/card/card.component';
 import { LuminaSkeletonComponent } from './components/ui/skeleton/skeleton.component';
+import {
+  LuminaBlockquoteDirective,
+  LuminaCodeDirective,
+  LuminaH1Directive,
+  LuminaH2Directive,
+  LuminaH3Directive,
+  LuminaH4Directive,
+  LuminaH5Directive,
+  LuminaHrDirective,
+  LuminaLargeDirective,
+  LuminaLeadDirective,
+  LuminaOlDirective,
+  LuminaPDirective,
+  LuminaSmallDirective,
+  LuminaTableDirective,
+  LuminaTdDirective,
+  LuminaThDirective,
+  LuminaUlDirective,
+} from './components/ui/typography/typography.directive';
+import { LuminaTextareaDirective } from './components/ui/textarea/textarea.directive';
+import { LuminaContainerComponent } from './components/ui/layout/container.component';
+import { LuminaAspectRatioComponent } from './components/ui/layout/aspect-ratio.component';
 
 @Component({
   selector: 'app-root',
@@ -41,6 +63,26 @@ import { LuminaSkeletonComponent } from './components/ui/skeleton/skeleton.compo
     LuminaCardContentComponent,
     LuminaCardFooterComponent,
     LuminaSkeletonComponent,
+    LuminaH1Directive,
+    LuminaH2Directive,
+    LuminaH3Directive,
+    LuminaH4Directive,
+    LuminaH5Directive,
+    LuminaPDirective,
+    LuminaBlockquoteDirective,
+    LuminaCodeDirective,
+    LuminaLeadDirective,
+    LuminaLargeDirective,
+    LuminaSmallDirective,
+    LuminaUlDirective,
+    LuminaOlDirective,
+    LuminaTableDirective,
+    LuminaThDirective,
+    LuminaTdDirective,
+    LuminaHrDirective,
+    LuminaTextareaDirective,
+    LuminaContainerComponent,
+    LuminaAspectRatioComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
