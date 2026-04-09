@@ -1,0 +1,96 @@
+import { Component, Input, ChangeDetectorRef, HostListener } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { cn } from '../../../lib/cn';
+
+@Component({
+  selector: 'lumina-switch',
+  standalone: true,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      // No need for forwardRef in modern Angular if defined in same file
+      useExisting: LuminaSwitchComponent,
+      multi: true,
+    },
+  ],
+  template: `
+    <button
+      type="button"
+      role="switch"
+      [attr.aria-checked]="checked"
+      [disabled]="disabled"
+      [attr.aria-label]="ariaLabel"
+      [class]="computedTrackClass"
+      (click)="toggle($event)"
+      (blur)="onTouched()"
+    >
+      <span [class]="computedThumbClass"></span>
+    </button>
+  `,
+})
+export class LuminaSwitchComponent implements ControlValueAccessor {
+  @Input() checked = false;
+  @Input() disabled = false;
+  @Input() ariaLabel?: string;
+  @Input('class') userClass = '';
+
+  private onChange: (value: boolean) => void = () => {};
+  onTouched: () => void = () => {};
+
+  constructor(private cdr: ChangeDetectorRef) {}
+
+  // 1. Better Keyboard Support: Listen for Space/Enter keys
+  @HostListener('keydown', ['$event'])
+  handleKeyDown(event: KeyboardEvent) {
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      this.toggle();
+    }
+  }
+
+  get computedTrackClass() {
+    return cn(
+      'peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50',
+      this.checked ? 'bg-primary' : 'bg-input',
+      this.userClass,
+    );
+  }
+
+  get computedThumbClass() {
+    return cn(
+      'pointer-events-none block h-4 w-4 rounded-full bg-background shadow-lg ring-0 transition-transform',
+      this.checked ? 'translate-x-4' : 'translate-x-0',
+    );
+  }
+
+  // 2. Prevent event bubbling & notify form status
+  toggle(event?: Event) {
+    if (this.disabled) return;
+
+    event?.stopPropagation(); // Prevent accidental form submissions if inside a form
+
+    this.checked = !this.checked;
+    this.onChange(this.checked);
+    this.onTouched(); // Mark as 'touched' so validation triggers
+    this.cdr.markForCheck();
+  }
+
+  // 3. Robust Type Safety for CVA
+  writeValue(value: any): void {
+    this.checked = !!value;
+    this.cdr.markForCheck();
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled = isDisabled;
+    this.cdr.markForCheck();
+  }
+}
