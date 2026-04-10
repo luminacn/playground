@@ -36,6 +36,23 @@ import { LuminaKbdDirective } from './components/ui/keyboard/kbd.directive';
 import { LuminaFormFieldComponent } from './components/ui/form/form-field.component';
 import { LuminaFormMessageComponent } from './components/ui/form/form-message.component';
 import { LuminaLabelDirective } from './components/ui/label/label.directive';
+import {
+  LuminaBreadcrumbDirective,
+  LuminaBreadcrumbListDirective,
+} from './components/ui/breadcrumb/breadcrumb.directive';
+import {
+  LuminaBreadcrumbEllipsisDirective,
+  LuminaBreadcrumbSeparatorDirective,
+} from './components/ui/breadcrumb/breadcrumb-shared.directive';
+import {
+  LuminaBreadcrumbItemDirective,
+  LuminaBreadcrumbLinkDirective,
+  LuminaBreadcrumbPageDirective,
+} from './components/ui/breadcrumb/breadcrumb-item.directive';
+import { LuminaScrollAreaDirective } from './components/ui/scrollarea/scroll-area.directive';
+import { LuminaSliderDirective } from './components/ui/slider/slider.directive';
+import { LuminaCollapsibleDirective } from './components/ui/collapsible/collapsible.directive';
+import { LuminaToggleGroupDirective } from './components/ui/togglegroup/toggle-group.directive';
 
 @Component({
   selector: 'app-root',
@@ -74,6 +91,17 @@ import { LuminaLabelDirective } from './components/ui/label/label.directive';
     LuminaFormFieldComponent,
     LuminaFormMessageComponent,
     LuminaLabelDirective,
+    LuminaBreadcrumbDirective,
+    LuminaBreadcrumbEllipsisDirective,
+    LuminaBreadcrumbItemDirective,
+    LuminaBreadcrumbLinkDirective,
+    LuminaBreadcrumbListDirective,
+    LuminaBreadcrumbPageDirective,
+    LuminaBreadcrumbSeparatorDirective,
+    LuminaScrollAreaDirective,
+    LuminaSliderDirective,
+    LuminaCollapsibleDirective,
+    LuminaToggleGroupDirective,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -89,6 +117,7 @@ export class App {
   uploadPercentage = signal(1);
   messageControl = new FormControl('');
   emailControl = new FormControl('');
+  volumeControl = new FormControl('0');
 
   save() {
     this.isLoading.set(true);
