@@ -3,86 +3,77 @@ import { LuminaButtonDirective } from './components/ui/button/button.directive';
 import { LuminaInputDirective } from './components/ui/input/input.directive';
 import { LuminaInputGroupComponent } from './components/ui/input/input-group.component';
 import { LuminaSwitchComponent } from './components/ui/switch/switch.component';
-import { FormsModule } from '@angular/forms';
-import { LuminaSeparatorComponent } from './components/ui/separator/separator.component';
-import {
-  LuminaRadioGroupComponent,
-  LuminaRadioItemComponent,
-} from './components/ui/radio/radio.component';
-import { LuminaBadgeComponent } from './components/ui/badge/badge.component';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { LuminaRadioGroupComponent } from './components/ui/radio/radio.component';
 import { LuminaCheckboxComponent } from './components/ui/checkbox/checkbox.component';
-import {
-  LuminaCardComponent,
-  LuminaCardContentComponent,
-  LuminaCardDescriptionComponent,
-  LuminaCardFooterComponent,
-  LuminaCardHeaderComponent,
-  LuminaCardTitleComponent,
-} from './components/ui/card/card.component';
-import { LuminaSkeletonComponent } from './components/ui/skeleton/skeleton.component';
-import {
-  LuminaBlockquoteDirective,
-  LuminaCodeDirective,
-  LuminaH1Directive,
-  LuminaH2Directive,
-  LuminaH3Directive,
-  LuminaH4Directive,
-  LuminaH5Directive,
-  LuminaHrDirective,
-  LuminaLargeDirective,
-  LuminaLeadDirective,
-  LuminaOlDirective,
-  LuminaPDirective,
-  LuminaSmallDirective,
-  LuminaTableDirective,
-  LuminaTdDirective,
-  LuminaThDirective,
-  LuminaUlDirective,
-} from './components/ui/typography/typography.directive';
 import { LuminaTextareaDirective } from './components/ui/textarea/textarea.directive';
-import { LuminaContainerComponent } from './components/ui/layout/container.component';
-import { LuminaAspectRatioComponent } from './components/ui/layout/aspect-ratio.component';
+import { LuminaBadgeDirective } from './components/ui/badge/badge.directive';
+import { LuminaCardTitleDirective } from './components/ui/card/card-title.directive';
+import { LuminaCardHeaderDirective } from './components/ui/card/card-header.directive';
+import { LuminaCardFooterDirective } from './components/ui/card/card-footer.directive';
+import { LuminaCardDescriptionDirective } from './components/ui/card/card-description.directive';
+import { LuminaCardContentDirective } from './components/ui/card/card-content.directive';
+import { LuminaCardDirective } from './components/ui/card/card.directive';
+import { LuminaInputIconDirective } from './components/ui/input/input-icon.directive';
+import { LuminaAspectRatioDirective } from './components/ui/layout/aspect-ratio.directive';
+import { LuminaContainerDirective } from './components/ui/layout/container.directive';
+import { LuminaRadioItemDirective } from './components/ui/radio/radio-item.directive';
+import { LuminaSeparatorDirective } from './components/ui/separator/separator.directive';
+import { LuminaSkeletonDirective } from './components/ui/skeleton/skeleton.directive';
+import { LuminaSpinnerComponent } from './components/ui/spinner/spinner.component';
+import { LuminaAvatarComponent } from './components/ui/avatar/avatar.component';
+import {
+  LuminaAvatarFallbackDirective,
+  LuminaAvatarImageDirective,
+} from './components/ui/avatar/avatar.directive';
+import {
+  LuminaAlertDescriptionDirective,
+  LuminaAlertDirective,
+  LuminaAlertTitleDirective,
+} from './components/ui/alert/alert.directive';
+import { LuminaProgressComponent } from './components/ui/progress/progress.component';
+import { LuminaKbdDirective } from './components/ui/keyboard/kbd.directive';
+import { LuminaFormFieldComponent } from './components/ui/form/form-field.component';
+import { LuminaFormMessageComponent } from './components/ui/form/form-message.component';
+import { LuminaLabelDirective } from './components/ui/label/label.directive';
 
 @Component({
   selector: 'app-root',
   imports: [
     FormsModule,
+    ReactiveFormsModule,
     LuminaButtonDirective,
     LuminaInputDirective,
     LuminaInputGroupComponent,
     LuminaSwitchComponent,
-    LuminaSeparatorComponent,
+    LuminaSeparatorDirective,
     LuminaRadioGroupComponent,
-    LuminaRadioItemComponent,
-    LuminaBadgeComponent,
+    LuminaRadioItemDirective,
     LuminaCheckboxComponent,
-    LuminaCardComponent,
-    LuminaCardHeaderComponent,
-    LuminaCardTitleComponent,
-    LuminaCardDescriptionComponent,
-    LuminaCardContentComponent,
-    LuminaCardFooterComponent,
-    LuminaSkeletonComponent,
-    LuminaH1Directive,
-    LuminaH2Directive,
-    LuminaH3Directive,
-    LuminaH4Directive,
-    LuminaH5Directive,
-    LuminaPDirective,
-    LuminaBlockquoteDirective,
-    LuminaCodeDirective,
-    LuminaLeadDirective,
-    LuminaLargeDirective,
-    LuminaSmallDirective,
-    LuminaUlDirective,
-    LuminaOlDirective,
-    LuminaTableDirective,
-    LuminaThDirective,
-    LuminaTdDirective,
-    LuminaHrDirective,
+    LuminaCardDirective,
+    LuminaCardContentDirective,
+    LuminaCardDescriptionDirective,
+    LuminaCardFooterDirective,
+    LuminaCardHeaderDirective,
+    LuminaCardTitleDirective,
+    LuminaSkeletonDirective,
     LuminaTextareaDirective,
-    LuminaContainerComponent,
-    LuminaAspectRatioComponent,
+    LuminaAspectRatioDirective,
+    LuminaBadgeDirective,
+    LuminaInputIconDirective,
+    LuminaContainerDirective,
+    LuminaSpinnerComponent,
+    LuminaAvatarComponent,
+    LuminaAvatarFallbackDirective,
+    LuminaAvatarImageDirective,
+    LuminaAlertDescriptionDirective,
+    LuminaAlertDirective,
+    LuminaAlertTitleDirective,
+    LuminaProgressComponent,
+    LuminaKbdDirective,
+    LuminaFormFieldComponent,
+    LuminaFormMessageComponent,
+    LuminaLabelDirective,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -92,4 +83,18 @@ export class App {
   isDarkMode = false;
   isAccepted = false;
   selectedPlan = 'free';
+  searchQuery = signal('');
+  isLoading = signal(false);
+  progress = signal(5);
+  uploadPercentage = signal(1);
+  messageControl = new FormControl('');
+  emailControl = new FormControl('');
+
+  save() {
+    this.isLoading.set(true);
+    setTimeout(() => {
+      this.isLoading.set(false);
+      alert('Changes saved!');
+    }, 2000);
+  }
 }

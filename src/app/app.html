@@ -1,78 +1,235 @@
 <main>
-  <button luminaButton variant="default">Primary</button>
-  <button luminaButton variant="outline">Outline</button>
-  <button luminaButton variant="secondary">Secondary</button>
-  <button luminaButton variant="ghost">Ghost</button>
-  <button luminaButton variant="destructive">Destructive</button>
+  <lm-form-field>
+    <label lmLabel lmRequired>Email Address</label>
+
+    <input lmInput type="email" [formControl]="emailControl" placeholder="name@example.com" />
+
+    <p lmFormDescription>We'll never share your email.</p>
+
+    <!-- Automatically pulls "Invalid email address" from the control errors -->
+    <lm-form-message />
+  </lm-form-field>
+
+  <kbd lmKbd>A</kbd>
+
+  <!-- Combination -->
+  <div class="flex items-center gap-1">
+    <kbd lmKbd>⌘</kbd>
+    <kbd lmKbd>K</kbd>
+  </div>
+  <!-- Default blue sliding bar -->
+  <lm-progress [value]="progress()" />
+
+  <!-- Error state -->
+  <lm-progress [value]="40" variant="destructive" />
+
+  <!-- Success state -->
+  <lm-progress [value]="100" variant="success" />
+  <!-- Link the template variable to the directive export name -->
+  <div lmAlert="warning" #alert="lmAlert">
+    <svg
+      xmlns="http://w3.org"
+      class="h-4 w-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+      />
+    </svg>
+
+    <h5 lmAlertTitle>Attention</h5>
+    <div lmAlertDescription>Your trial ends in 3 days.</div>
+
+    <button
+      lmButton
+      variant="plain"
+      size="icon"
+      class="absolute right-2 top-2 h-8 w-8 p-0"
+      (click)="alert.close()"
+    >
+      <svg
+        xmlns="http://w3.org"
+        class="h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+      <span class="sr-only">Close</span>
+    </button>
+  </div>
+
+  <!-- Destructive / Error -->
+  <div lmAlert="destructive">
+    <svg ...></svg>
+    <h5 lmAlertTitle>Error</h5>
+    <div lmAlertDescription>Your session has expired.</div>
+  </div>
+
+  <!-- Success -->
+  <div lmAlert="success">
+    <svg ...></svg>
+    <h5 lmAlertTitle>Success</h5>
+    <div lmAlertDescription>Your profile has been updated.</div>
+  </div>
+
+  <!-- Warning -->
+  <div lmAlert="warning">
+    <svg ...></svg>
+    <h5 lmAlertTitle>Warning</h5>
+    <div lmAlertDescription>Your storage is almost full.</div>
+  </div>
+
+  <!-- Large Square Avatar -->
+  <lm-avatar size="lg" shape="square">
+    <img lmAvatarImage src="company-logo.png" alt="Company" />
+    <span lmAvatarFallback>CO</span>
+  </lm-avatar>
+
+  <!-- Small Rounded-MD (Squircle) -->
+  <lm-avatar size="sm" shape="rounded">
+    <img lmAvatarImage src="project.png" alt="Project" />
+    <span lmAvatarFallback>PR</span>
+  </lm-avatar>
+
+  <button lmButton variant="default">Primary</button>
+  <button lmButton variant="outline">Outline</button>
+  <button lmButton variant="secondary">Secondary</button>
+  <button lmButton variant="ghost">Ghost</button>
+  <button lmButton variant="destructive">Destructive</button>
+
+  <button lmButton [loading]="isLoading()" (click)="save()">
+    @if (isLoading()) {
+      <!-- Center the spinner inside the button -->
+      <lm-spinner size="sm" class="absolute inset-0 m-auto" />
+    }
+    Save Changes
+  </button>
+
+  <!-- <lm-spinner size="sm" class="absolute inset-0 m-auto" /> -->
 
   <div class="grid w-full max-w-sm items-center gap-1.5">
     <label for="email" class="text-sm font-medium leading-none">Email</label>
     <input luminaInput type="email" id="email" placeholder="Email" />
   </div>
 
-  <lumina-input-group class="flex gap-2">
-    <input luminaInput placeholder="Email address" class="flex-1" />
+  <div class="p-6 max-w-sm space-y-4">
+    <!-- Label uses the directive -->
+    <label lmLabel lmRequired for="search"> Search Products </label>
 
-    <button lmButton>Subscribe</button>
-  </lumina-input-group>
+    <!-- Group manages relative positioning -->
+    <lm-input-group>
+      <!-- Icon uses absolute positioning signal logic -->
+      <svg
+        lmInputIcon
+        side="end"
+        xmlns="http://w3.org"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+        />
+      </svg>
 
-  <lumina-switch [(ngModel)]="isDarkMode" ariaLabel="Toggle Dark Mode"> </lumina-switch>
+      <!-- Input uses the directive and signal-based padding -->
+      <input
+        lmInput
+        id="search"
+        type="text"
+        placeholder="Type to search..."
+        [(ngModel)]="searchQuery"
+      />
+    </lm-input-group>
+
+    <p class="text-xs text-muted-foreground">Current query: {{ searchQuery() }}</p>
+  </div>
+
+  <lm-switch [(ngModel)]="isDarkMode" ariaLabel="Toggle Dark Mode"> </lm-switch>
 
   <p>Dark Mode is: {{ isDarkMode }}</p>
 
-  <lumina-separator />
+  <!-- Horizontal is default -->
+  <div lmSeparator></div>
+
+  <!-- Vertical usage -->
+  <div lmSeparator="'vertical'" class="mx-4 h-6"></div>
+
+  <!-- Semantic usage -->
+  <hr lmSeparator class="my-4" />
 
   <div class="p-4">
     <h3 class="mb-4 text-lg font-bold">Select a Plan</h3>
 
     <!-- The Radio Group -->
-    <lumina-radio-group [(ngModel)]="selectedPlan">
+    <lm-radio-group [(ngModel)]="selectedPlan">
+      <!-- Option 1: Using IDs for standard label behavior -->
       <div class="flex items-center gap-2">
-        <lumina-radio-item value="free" id="r1" />
-        <label for="r1">Free Plan</label>
+        <button [lmRadioItem]="'free'" id="r1"></button>
+        <label for="r1" lmLabel>Free Plan</label>
       </div>
 
       <div class="flex items-center gap-2">
-        <lumina-radio-item value="pro" id="r2" />
-        <label for="r2">Pro Plan ($10/mo)</label>
+        <button [lmRadioItem]="'pro'" id="r2"></button>
+        <label for="r2" lmLabel>Pro Plan ($10/mo)</label>
       </div>
-    </lumina-radio-group>
+    </lm-radio-group>
 
     <p class="mt-4">
       Selected: <b>{{ selectedPlan }}</b>
     </p>
   </div>
-  <lumina-badge variant="outline">Outline</lumina-badge>
-  <lumina-badge variant="destructive">Critical</lumina-badge>
-  <lumina-badge variant="secondary">Archive</lumina-badge>
-  <lumina-badge variant="default" class="uppercase tracking-widest px-4"> Featured </lumina-badge>
+  <div lmBadge>Outline</div>
+  <div lmBadge="outline">Outline</div>
+  <div lmBadge="destructive">Critical</div>
+  <div lmBadge="secondary">Archive</div>
+  <div lmBadge="default" class="uppercase tracking-widest px-4">Featured</div>
+  <span lmBadge="destructive">Danger</span>
   <div class="flex items-center gap-2">
-    <lumina-checkbox id="terms" [(ngModel)]="isAccepted" />
+    <lm-checkbox id="terms" [(ngModel)]="isAccepted" />
     <label for="terms" class="text-sm font-medium leading-none">
       Accept terms and conditions
     </label>
     {{ isAccepted }}
   </div>
   <div class="p-10 max-w-[400px]">
-    <lumina-card>
-      <lumina-card-header>
-        <lumina-card-title>Project Lumina</lumina-card-title>
-        <lumina-card-description> Deploy your new project in seconds. </lumina-card-description>
-      </lumina-card-header>
+    <div lmCard>
+      <div lmCardHeader>
+        <h3 lmCardTitle>Account Settings</h3>
+        <p lmCardDescription>Manage your profile and preferences</p>
+      </div>
 
-      <lumina-card-content>
-        <p>This is the main content area for your card.</p>
-      </lumina-card-content>
+      <div lmCardContent>
+        <p>This is your main content area.</p>
+      </div>
 
-      <lumina-card-footer class="justify-between">
-        <button class="text-sm font-medium">Cancel</button>
-        <button class="bg-primary text-primary-foreground px-4 py-2 rounded-md">Deploy</button>
-      </lumina-card-footer>
-    </lumina-card>
+      <div lmCardFooter>
+        <button lmButton>Save</button>
+      </div>
+    </div>
   </div>
-  <div class="px-8">
-    <lumina-skeleton class="h-[125px] w-[466px] rounded-xl" />
+  <!-- Skeleton for a profile picture -->
+  <div lmSkeleton class="h-12 w-12 rounded-full"></div>
+
+  <!-- Skeleton for a text block -->
+  <div class="space-y-2">
+    <div lmSkeleton class="h-4 w-[250px]"></div>
+    <div lmSkeleton class="h-4 w-[200px]"></div>
   </div>
+
+  <!-- You can even put it on an image placeholder -->
+  <div lmSkeleton lmAspectRatio="16/9" class="w-full"></div>
   <h1 luminaH1>The Future of Angular</h1>
   <p luminaLead>A deep dive into Signals, Standalone Components, and the Lumina Design System.</p>
 
@@ -91,6 +248,7 @@
   </p>
   <!-- Unordered List -->
   <h4 luminaH4>Prerequisites</h4>
+  <h5 luminaH5>Prerequisites</h5>
   <ul luminaUl>
     <li>Basic knowledge of TypeScript</li>
     <li>Angular 19 or higher</li>
@@ -116,16 +274,40 @@
       </tr>
     </tbody>
   </table>
-  <textarea luminaTextarea placeholder="Type your message..." class="max-w-md"></textarea>
-  <section luminaSection class="bg-slate-50">
-    <lumina-container>
+  <div class="grid w-full gap-1.5">
+    <label lmLabel lmRequired for="message">Your Message</label>
+
+    <textarea
+      lmTextarea
+      autoResize
+      id="message"
+      placeholder="Type here..."
+      [formControl]="messageControl"
+      maxlength="200"
+    ></textarea>
+  </div>
+
+  <section lmSection class="bg-slate-50">
+    <div lmContainer>
       <h2 luminaH2>Section Title</h2>
       <p luminaP>This content now has proper vertical breathing room.</p>
-    </lumina-container>
+    </div>
   </section>
-  <div class="w-full max-w-2xl">
-    <lumina-aspect-ratio [ratio]="16 / 9">
-      <img src="landscape.jpg" alt="Hero" class="rounded-lg border" />
-    </lumina-aspect-ratio>
+  <img
+    lmAspectRatio="16/9"
+    src="landscape.jpg"
+    alt="Hero"
+    class="w-full max-w-2xl rounded-lg border object-cover"
+  />
+  //option B
+  <!-- Option B: On a wrapper (If you need to overlay content) -->
+  <div lmAspectRatio="16/9" class="w-full max-w-2xl">
+    <img src="landscape.jpg" alt="Hero" class="rounded-lg border" />
   </div>
+  <ol luminaOl>
+    <li luminaLarge>First item</li>
+    <li luminaLarge>Second item</li>
+    <li luminaSmall>Third item</li>
+  </ol>
+  <hr luminaHr />
 </main>
