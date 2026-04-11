@@ -78,6 +78,9 @@ import { LuminaPopoverDirective } from './components/ui/popover/popover.directiv
 import { LuminaPopoverCloseDirective } from './components/ui/popover/popover-close.directive';
 import { LuminaToastService } from './components/ui/toast/toast.service';
 import { LuminaToasterComponent } from './components/ui/toast/toast-toaster.component';
+import { LuminaStepperDirective } from './components/ui/stepper/stepper.directive';
+import { LuminaStepperItemDirective } from './components/ui/stepper/stepper-item.directive';
+import { LuminaStepperTriggerComponent } from './components/ui/stepper/stepper-trigger.component';
 
 @Component({
   selector: 'app-root',
@@ -148,6 +151,9 @@ import { LuminaToasterComponent } from './components/ui/toast/toast-toaster.comp
     LuminaPopoverDirective,
     LuminaPopoverCloseDirective,
     LuminaToasterComponent,
+    LuminaStepperDirective,
+    LuminaStepperItemDirective,
+    LuminaStepperTriggerComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -160,6 +166,8 @@ export class App {
   searchQuery = signal('');
   isLoading = signal(false);
   progress = signal(5);
+  step = signal(0);
+  isAccountValid = signal(true);
   uploadPercentage = signal(1);
   messageControl = new FormControl('');
   emailControl = new FormControl('');
@@ -176,8 +184,10 @@ export class App {
 
   private toast = inject(LuminaToastService);
 
+  submit() {}
+
   notify() {
-    this.toast.show({ title: 'Global Toast!', position: 'top-center' });
+    this.toast.show({ title: 'Global Toast!' });
   }
 
   open() {

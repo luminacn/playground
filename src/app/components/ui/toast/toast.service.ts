@@ -22,12 +22,22 @@ export interface Toast {
 @Injectable({ providedIn: 'root' })
 export class LuminaToastService {
   toasts = signal<Toast[]>([]);
-  position = signal<Toast['position']>('bottom-right');
+  position = signal<Toast['position']>('top-right');
 
   show(toast: Omit<Toast, 'id'>) {
+    if (toast.position) {
+      this.position.set(toast.position);
+    }
+
     const id = Math.random().toString(36).substring(2, 9);
     const duration = toast.duration ?? 3000;
-    const newToast: Toast = { ...toast, id, duration, remainingTime: duration };
+    const newToast: Toast = {
+      ...toast,
+      id,
+      duration,
+      remainingTime: duration,
+      position: toast.position ?? this.position(),
+    };
 
     this.toasts.update((prev) => [...prev, newToast]);
 

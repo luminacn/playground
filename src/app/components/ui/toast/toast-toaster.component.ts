@@ -19,13 +19,11 @@ export class LuminaToasterComponent {
   protected service = inject(LuminaToastService);
 
   containerClass = computed(() => {
-    // 1. Get the current position or fallback to your default
-    const pos = this.service.position() ?? 'bottom-right';
+    const pos = this.service.position() ?? 'top-right';
 
     const base =
       'fixed z-[100] flex p-4 flex-col gap-2 w-full md:max-w-[420px] pointer-events-none';
 
-    // 2. Use NonNullable to satisfy the Record keys
     const positions: Record<NonNullable<Toast['position']>, string> = {
       'top-left': 'top-0 left-0',
       'top-center': 'top-0 left-1/2 -translate-x-1/2',
@@ -35,7 +33,6 @@ export class LuminaToasterComponent {
       'bottom-center': 'bottom-0 left-1/2 -translate-x-1/2 flex-col-reverse',
     };
 
-    // 3. Now 'pos' is guaranteed to be a valid key
     return cn(base, positions[pos]);
   });
 }

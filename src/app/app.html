@@ -1,4 +1,64 @@
 <main>
+  <!-- 1. Use #stepper="lmStepper" to access the directive's methods -->
+  <div lmStepper [(activeStep)]="step" #stepper="lmStepper" class="max-w-3xl mx-auto">
+    <!-- Stepper Header Items remain the same -->
+    <div lmStepperItem [index]="0">
+      <button lmStepperTrigger>
+        <span class="text-sm font-bold">Step 1</span>
+        <span class="text-xs text-muted-foreground">Account</span>
+      </button>
+    </div>
+
+    <div lmStepperItem [index]="1">
+      <button lmStepperTrigger>
+        <span class="text-sm font-bold">Step 2</span>
+        <span class="text-xs text-muted-foreground">Payment</span>
+      </button>
+    </div>
+
+    <div lmStepperItem [index]="2" [isLast]="true">
+      <button lmStepperTrigger>
+        <span class="text-sm font-bold">Step 3</span>
+        <span class="text-xs text-muted-foreground">Confirm</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Content Area -->
+  <div class="mt-10 p-10 border rounded-xl bg-card min-h-[200px]">
+    @switch (step()) {
+      @case (0) {
+        <div class="animate-in fade-in">Account Form...</div>
+      }
+      @case (1) {
+        <div class="animate-in fade-in">Payment Details...</div>
+      }
+      @case (2) {
+        <div class="animate-in fade-in">All set! Confirm your order.</div>
+      }
+    }
+  </div>
+
+  <!-- Navigation Controls -->
+  <div class="flex justify-between mt-6">
+    <button
+      type="button"
+      (click)="stepper.previous()"
+      [disabled]="step() === 0"
+      class="px-4 py-2 border rounded-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-secondary transition-colors"
+    >
+      Back
+    </button>
+
+    <button
+      type="button"
+      (click)="step() === 2 ? submit() : stepper.next()"
+      class="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:opacity-90 transition-opacity"
+    >
+      {{ step() === 2 ? 'Complete' : 'Next Step' }}
+    </button>
+  </div>
+
   <button [lmPopover]="form" align="start">Open Form</button>
 
   <ng-template #form>
