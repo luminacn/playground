@@ -1,4 +1,119 @@
 <main>
+  <div lmAccordion variant="ghost">
+    <div lmAccordionItem #account="cdkAccordionItem">
+      <button lmAccordionTrigger>
+        <div class="flex items-center gap-2">
+          <svg
+            xmlns="http://w3.org"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="text-muted-foreground"
+          >
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" ) />
+            >
+            <circle cx="12" cy="7" r="4" ) />
+            >
+          </svg>
+          <span>Account Settings</span>
+        </div>
+      </button>
+      <div lmAccordionContent>
+        <div class="lm-accordion-content-inner">
+          <div class="pb-4 pl-7 text-xs text-muted-foreground">
+            Manage your profile, email, and password.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div lmAccordionItem #security="cdkAccordionItem">
+      <button lmAccordionTrigger>
+        <div class="flex items-center gap-2">
+          <svg
+            xmlns="http://w3.org"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="text-muted-foreground"
+          >
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" ) />
+            >
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" ) />
+            >
+          </svg>
+          <span>Security</span>
+        </div>
+      </button>
+      <div lmAccordionContent>
+        <div class="lm-accordion-content-inner">
+          <div class="pb-4 pl-7 text-xs text-muted-foreground">
+            Two-factor authentication and session logs.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div lmAccordion variant="separated" [multi]="true">
+    <!-- Item 1 -->
+    <div lmAccordionItem #item1="cdkAccordionItem" [expanded]="true">
+      <button lmAccordionTrigger>What is the Separated Variant?</button>
+      <div lmAccordionContent>
+        <div class="lm-accordion-content-inner">
+          <div class="pb-4 pt-0 text-muted-foreground">
+            It's a layout where items are independent cards instead of sharing borders. It's great
+            for FAQs or Settings pages.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div lmAccordionItem #item2="cdkAccordionItem">
+      <button lmAccordionTrigger>How does it work?</button>
+      <div lmAccordionContent>
+        <div class="lm-accordion-content-inner">
+          <div class="pb-4 pt-0 text-muted-foreground">
+            The items inject the root directive to automatically apply the 'rounded-lg' and
+            'shadow-sm' classes.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div lmAccordion [multi]="false">
+    <!-- Item 1 -->
+    <div lmAccordionItem #item1="cdkAccordionItem" [expanded]="true">
+      <button lmAccordionTrigger>Is it easier to use?</button>
+      <div lmAccordionContent>
+        <div class="lm-accordion-content-inner">
+          <div class="pb-4 pt-0">
+            Yes! You no longer need to copy-paste the SVG code into every item.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div lmAccordionItem #item2="cdkAccordionItem">
+      <button lmAccordionTrigger>Can I still customize it?</button>
+      <div lmAccordionContent>
+        <div class="lm-accordion-content-inner">
+          <div class="pb-4 pt-0">
+            Of course. You can pass classes directly to the trigger to change padding or colors.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <button (click)="open()">Open Dialog</button>
   <app-add-user-dialog></app-add-user-dialog>
   <!-- Default (Pill) -->

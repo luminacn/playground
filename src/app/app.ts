@@ -56,6 +56,10 @@ import { LuminaToggleGroupDirective } from './components/ui/togglegroup/toggle-g
 import { LuminaDialogService } from './components/ui/dialog';
 import { EditUserDialogComponent } from './components/dialog-test/edit-user.dialog';
 import { AddUserDialogComponent } from './components/dialog-test/add-user-dialog.component';
+import { LuminaAccordionContentDirective } from './components/ui/accordion/accordion-content.directive';
+import { LuminaAccordionDirective } from './components/ui/accordion/accordion.directive';
+import { LuminaAccordionItemDirective } from './components/ui/accordion/accordion-item.directive';
+import { LuminaAccordionTriggerComponent } from './components/ui/accordion/accordion-trigger.component';
 
 @Component({
   selector: 'app-root',
@@ -106,6 +110,10 @@ import { AddUserDialogComponent } from './components/dialog-test/add-user-dialog
     LuminaCollapsibleDirective,
     LuminaToggleGroupDirective,
     AddUserDialogComponent,
+    LuminaAccordionContentDirective,
+    LuminaAccordionDirective,
+    LuminaAccordionItemDirective,
+    LuminaAccordionTriggerComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
