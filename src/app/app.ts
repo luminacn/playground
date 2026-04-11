@@ -60,6 +60,10 @@ import { LuminaAccordionContentDirective } from './components/ui/accordion/accor
 import { LuminaAccordionDirective } from './components/ui/accordion/accordion.directive';
 import { LuminaAccordionItemDirective } from './components/ui/accordion/accordion-item.directive';
 import { LuminaAccordionTriggerComponent } from './components/ui/accordion/accordion-trigger.component';
+import { LuminaTabsContentDirective } from './components/ui/tabs/tabs-content.directive';
+import { LuminaTabsDirective } from './components/ui/tabs/tabs.directive';
+import { LuminaTabsListDirective } from './components/ui/tabs/tabs-list.directive';
+import { LuminaTabsTriggerDirective } from './components/ui/tabs/tabs-trigger.directive';
 
 @Component({
   selector: 'app-root',
@@ -114,6 +118,10 @@ import { LuminaAccordionTriggerComponent } from './components/ui/accordion/accor
     LuminaAccordionDirective,
     LuminaAccordionItemDirective,
     LuminaAccordionTriggerComponent,
+    LuminaTabsContentDirective,
+    LuminaTabsDirective,
+    LuminaTabsListDirective,
+    LuminaTabsTriggerDirective,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

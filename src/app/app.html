@@ -1,4 +1,45 @@
 <main>
+  <div lmTabs value="account">
+    <div lmTabsList align="left">
+      <button lmTabsTrigger="account">Account</button>
+      <button lmTabsTrigger="password">Password</button>
+      <button lmTabsTrigger="settings" disabled>Settings</button>
+    </div>
+
+    <div lmTabsContent="account">
+      <div class="p-4 border rounded-md">Manage your account profile.</div>
+    </div>
+
+    <div lmTabsContent="password">
+      <div class="p-4 border rounded-md">Update your security credentials.</div>
+    </div>
+  </div>
+  <!-- orientation="vertical" handles the side-by-side flex layout -->
+  <div lmTabs value="general" orientation="vertical" class="gap-8">
+    <div lmTabsList class="min-w-[200px]">
+      <button lmTabsTrigger="general">General</button>
+      <button lmTabsTrigger="notifications">Notifications</button>
+      <button lmTabsTrigger="billing">Billing & Plans</button>
+    </div>
+
+    <div class="flex-1">
+      <div lmTabsContent="general">
+        <h3 class="text-lg font-bold">General Settings</h3>
+        <p class="text-muted-foreground">Adjust your main preferences.</p>
+      </div>
+
+      <div lmTabsContent="notifications">
+        <h3 class="text-lg font-bold">Notifications</h3>
+        <p class="text-muted-foreground">Choose what updates you receive.</p>
+      </div>
+
+      <div lmTabsContent="billing">
+        <h3 class="text-lg font-bold">Billing</h3>
+        <p class="text-muted-foreground">Manage your subscription.</p>
+      </div>
+    </div>
+  </div>
+
   <div lmAccordion variant="ghost">
     <div lmAccordionItem #account="cdkAccordionItem">
       <button lmAccordionTrigger>
