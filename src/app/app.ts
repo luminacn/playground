@@ -64,6 +64,20 @@ import { LuminaTabsContentDirective } from './components/ui/tabs/tabs-content.di
 import { LuminaTabsDirective } from './components/ui/tabs/tabs.directive';
 import { LuminaTabsListDirective } from './components/ui/tabs/tabs-list.directive';
 import { LuminaTabsTriggerDirective } from './components/ui/tabs/tabs-trigger.directive';
+import { LuminaTooltipDirective } from './components/ui/tooltip/tooltip.directive';
+import { LuminaDropdownMenuCheckboxItemComponent } from './components/ui/dropdown-menu/dropdown-menu-checkbox-item.component';
+import { LuminaDropdownMenuContentComponent } from './components/ui/dropdown-menu/dropdown-menu-content.component';
+import { LuminaDropdownMenuItemDirective } from './components/ui/dropdown-menu/dropdown-menu-item.directive';
+import { LuminaDropdownMenuRadioItemComponent } from './components/ui/dropdown-menu/dropdown-menu-radio-item.component';
+import { LuminaDropdownMenuSubTriggerDirective } from './components/ui/dropdown-menu/dropdown-menu-sub-trigger.directive';
+import { LuminaDropdownMenuTriggerDirective } from './components/ui/dropdown-menu/dropdown-menu-trigger.directive';
+import { LuminaDropdownMenuSeparatorDirective } from './components/ui/dropdown-menu/dropdown-menu-separator.directive';
+import { LuminaDropdownMenuLabelDirective } from './components/ui/dropdown-menu/dropdown-menu-label.directive';
+import { LuminaPopoverContentComponent } from './components/ui/popover/popover-content.component';
+import { LuminaPopoverDirective } from './components/ui/popover/popover.directive';
+import { LuminaPopoverCloseDirective } from './components/ui/popover/popover-close.directive';
+import { LuminaToastService } from './components/ui/toast/toast.service';
+import { LuminaToasterComponent } from './components/ui/toast/toast-toaster.component';
 
 @Component({
   selector: 'app-root',
@@ -122,6 +136,18 @@ import { LuminaTabsTriggerDirective } from './components/ui/tabs/tabs-trigger.di
     LuminaTabsDirective,
     LuminaTabsListDirective,
     LuminaTabsTriggerDirective,
+    LuminaTooltipDirective,
+    LuminaDropdownMenuCheckboxItemComponent,
+    LuminaDropdownMenuContentComponent,
+    LuminaDropdownMenuItemDirective,
+    LuminaDropdownMenuRadioItemComponent,
+    LuminaDropdownMenuSubTriggerDirective,
+    LuminaDropdownMenuTriggerDirective,
+    LuminaDropdownMenuSeparatorDirective,
+    LuminaPopoverContentComponent,
+    LuminaPopoverDirective,
+    LuminaPopoverCloseDirective,
+    LuminaToasterComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -147,6 +173,12 @@ export class App {
     }, 2000);
   }
   private dialog = inject(LuminaDialogService);
+
+  private toast = inject(LuminaToastService);
+
+  notify() {
+    this.toast.show({ title: 'Global Toast!', position: 'top-center' });
+  }
 
   open() {
     this.dialog.open(EditUserDialogComponent, {
