@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { LuminaButtonDirective } from './components/ui/button/button.directive';
 import { LuminaInputDirective } from './components/ui/input/input.directive';
 import { LuminaInputGroupComponent } from './components/ui/input/input-group.component';
@@ -53,6 +53,9 @@ import { LuminaScrollAreaDirective } from './components/ui/scrollarea/scroll-are
 import { LuminaSliderDirective } from './components/ui/slider/slider.directive';
 import { LuminaCollapsibleDirective } from './components/ui/collapsible/collapsible.directive';
 import { LuminaToggleGroupDirective } from './components/ui/togglegroup/toggle-group.directive';
+import { LuminaDialogService } from './components/ui/dialog';
+import { EditUserDialogComponent } from './components/dialog-test/edit-user.dialog';
+import { AddUserDialogComponent } from './components/dialog-test/add-user-dialog.component';
 
 @Component({
   selector: 'app-root',
@@ -102,6 +105,7 @@ import { LuminaToggleGroupDirective } from './components/ui/togglegroup/toggle-g
     LuminaSliderDirective,
     LuminaCollapsibleDirective,
     LuminaToggleGroupDirective,
+    AddUserDialogComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -125,5 +129,15 @@ export class App {
       this.isLoading.set(false);
       alert('Changes saved!');
     }, 2000);
+  }
+  private dialog = inject(LuminaDialogService);
+
+  open() {
+    this.dialog.open(EditUserDialogComponent, {
+      data: { name: 'John Doe' },
+      size: 'lg',
+      variant: 'default',
+      persistent: true,
+    });
   }
 }
