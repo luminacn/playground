@@ -1,0 +1,10 @@
+<div class="flex flex-col items-center gap-4">
+  <div class="text-center">
+    <h3 lmTypography="h4">Check your email</h3>
+    <p lmMuted>We sent a 6-digit code to your inbox.</p>
+  </div>
+
+  <lm-input-otp [(value)]="otpValue" />
+
+  <button lmButton [disabled]="otpValue().length < 6" (click)="verify()">Verify Code</button>
+</div>

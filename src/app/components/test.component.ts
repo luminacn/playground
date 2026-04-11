@@ -4,7 +4,7 @@ import { LucideX } from '@lucide/angular';
 @Component({
   selector: 'app',
   standalone: true,
-  template: '<svg LucideX></svg>',
+  template: '<svg lucideX></svg>',
   imports: [LucideX],
 })
 export class App {}

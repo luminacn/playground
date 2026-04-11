@@ -1,4 +1,17 @@
 <main>
+  <div lmToggleGroup [(value)]="alignment" class="border p-1 rounded-lg">
+    <button lmToggleItem value="left" variant="outline" size="lg" style="color: black">
+      <svg lucideMoveLeft></svg>
+    </button>
+    <button lmToggleItem value="center" variant="outline" size="lg" style="color: black">
+      <svg lucideMoveVertical></svg>
+    </button>
+    <button lmToggleItem value="right" variant="outline" size="lg" style="color: black">
+      <svg lucideMoveRight></svg>
+    </button>
+  </div>
+  <otp-page></otp-page>
+  <app-static-list></app-static-list>
   <!-- 1. Use #stepper="lmStepper" to access the directive's methods -->
   <div lmStepper [(activeStep)]="step" #stepper="lmStepper" class="max-w-3xl mx-auto">
     <!-- Stepper Header Items remain the same -->

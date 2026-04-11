@@ -81,6 +81,10 @@ import { LuminaToasterComponent } from './components/ui/toast/toast-toaster.comp
 import { LuminaStepperDirective } from './components/ui/stepper/stepper.directive';
 import { LuminaStepperItemDirective } from './components/ui/stepper/stepper-item.directive';
 import { LuminaStepperTriggerComponent } from './components/ui/stepper/stepper-trigger.component';
+import { StaticListComponent } from './components/infinite-scroll-test/static-list.component';
+import { OtpPage } from './components/otp-input/otp-input.component';
+import { LucideMoveLeft, LucideMoveRight, LucideMoveVertical } from '@lucide/angular';
+import { LuminaToggleItemDirective } from './components/ui/togglegroup/toggle-item.directive';
 
 @Component({
   selector: 'app-root',
@@ -154,6 +158,12 @@ import { LuminaStepperTriggerComponent } from './components/ui/stepper/stepper-t
     LuminaStepperDirective,
     LuminaStepperItemDirective,
     LuminaStepperTriggerComponent,
+    StaticListComponent,
+    OtpPage,
+    LucideMoveLeft,
+    LucideMoveRight,
+    LucideMoveVertical,
+    LuminaToggleItemDirective,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -172,6 +182,8 @@ export class App {
   messageControl = new FormControl('');
   emailControl = new FormControl('');
   volumeControl = new FormControl('0');
+  otpValue = signal('');
+  alignment = signal('');
 
   save() {
     this.isLoading.set(true);
