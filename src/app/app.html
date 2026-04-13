@@ -1,4 +1,208 @@
 <main>
+  <!-- <nav
+    lmNavigationMenu
+    [triggerMode]="'hover'"
+    class="relative flex items-center gap-2 p-2 bg-background border rounded-xl"
+  >
+    <button [lmNavigationMenuTrigger]="'getting-started'" lmButton variant="ghost">
+      Getting Started
+      <svg
+        lucideChevronDown
+        class="ml-1 h-3 w-3 transition-transform duration-200 group-data-[state=open]:rotate-180"
+      ></svg>
+    </button>
+
+    <button [lmNavigationMenuTrigger]="'components'" lmButton variant="ghost">Components</button>
+
+    <lm-navigation-menu-viewport>
+      @switch (menu().activeValue()) {
+        @case ('getting-started') {
+          <div class="w-[450px] p-6 bg-popover">
+            <div class="grid gap-3 grid-cols-[0.8fr_1fr]">
+              <a
+                href="/"
+                class="flex flex-col justify-end rounded-md bg-linear-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
+              >
+                <div class="mb-2 mt-4 text-lg font-medium">Lumina UI</div>
+                <p class="text-sm leading-tight text-muted-foreground">
+                  Built for Angular 19. High-performance, accessible, and Signal-based.
+                </p>
+              </a>
+
+              <ul class="grid gap-1">
+                <li>
+                  <a
+                    class="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
+                  >
+                    <div class="text-sm font-medium leading-none">Installation</div>
+                    <p class="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                      How to install dependencies and structure your app.
+                    </p>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
+                  >
+                    <div class="text-sm font-medium leading-none">Typography</div>
+                    <p class="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                      Standardized heading and text directives.
+                    </p>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        }
+
+        @case ('components') {
+          <div class="w-[550px] p-6 bg-popover">
+            <div class="grid grid-cols-2 gap-x-8 gap-y-4">
+              <div class="space-y-4">
+                <h4
+                  class="text-xs font-bold uppercase tracking-widest text-muted-foreground/70 px-2"
+                >
+                  Core
+                </h4>
+                <div class="grid gap-1">
+                  <a class="group flex items-center rounded-md p-2 hover:bg-accent">
+                    <div class="flex-1">
+                      <div class="text-sm font-medium">Button</div>
+                      <div class="text-xs text-muted-foreground">
+                        Customizable trigger primitives.
+                      </div>
+                    </div>
+                  </a>
+                  <a class="group flex items-center rounded-md p-2 hover:bg-accent">
+                    <div class="flex-1">
+                      <div class="text-sm font-medium">Input OTP</div>
+                      <div class="text-xs text-muted-foreground">Segmented security inputs.</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <h4
+                  class="text-xs font-bold uppercase tracking-widest text-muted-foreground/70 px-2"
+                >
+                  Overlays
+                </h4>
+                <div class="grid gap-1">
+                  <a class="group flex items-center rounded-md p-2 hover:bg-accent">
+                    <div class="flex-1">
+                      <div class="text-sm font-medium">Dialog</div>
+                      <div class="text-xs text-muted-foreground">Accessible modal windows.</div>
+                    </div>
+                  </a>
+                  <a class="group flex items-center rounded-md p-2 hover:bg-accent">
+                    <div class="flex-1">
+                      <div class="text-sm font-medium">Sheet</div>
+                      <div class="text-xs text-muted-foreground">Side-sliding drawer panels.</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </lm-navigation-menu-viewport>
+  </nav> -->
+  <lm-date-picker (valueChange)="onDate($event)"></lm-date-picker>
+  <ng-template #settingsTemplate>
+    <lm-sheet-content side="right">
+      <div lmSheetHeader>
+        <h2 lmSheetTitle>Profile Settings</h2>
+        <p lmSheetDescription>Update your photo and personal details.</p>
+      </div>
+
+      <div class="py-6 space-y-4">
+        <!-- Your Content Here -->
+        test
+      </div>
+
+      <div lmSheetFooter>
+        <button lmButton variant="outline">Cancel</button>
+        <button lmButton>Save Changes</button>
+      </div>
+    </lm-sheet-content>
+  </ng-template>
+  <button lmButton [lmSheetTrigger]="settingsTemplate" side="right">Open Settings</button>
+  <div lmCombobox #cb="lmCombobox" [items]="users" valueKey="id" labelKey="name" class="relative">
+    <!-- TRIGGER -->
+    <div
+      #origin
+      class="flex items-center gap-1 border rounded-md px-2 py-1.5 min-h-[40px] w-full"
+      (click)="cb.openPanel(menu, origin)"
+    >
+      <!-- MULTIPLE MODE CHIPS -->
+      <span
+        *ngFor="let user of cb.getSelectedItems()"
+        class="bg-muted px-2 py-1 rounded text-xs flex items-center gap-1"
+      >
+        {{ user.name }}
+
+        <button
+          (click)="cb.toggleValue(user); $event.stopPropagation()"
+          class="text-muted-foreground hover:text-foreground cursor-pointer"
+        >
+          ×
+        </button>
+      </span>
+
+      <!-- INPUT -->
+      <input
+        lmComboboxInput
+        class="flex-1 outline-none min-w-[120px]"
+        placeholder="Search..."
+        (input)="cb.query.set($any($event.target).value)"
+      />
+    </div>
+
+    <!-- OVERLAY -->
+    <ng-template #menu>
+      <div
+        role="listbox"
+        [id]="cb.listId"
+        class="bg-popover border rounded-md shadow-md w-64 max-h-60 overflow-auto p-1 w-full"
+      >
+        <div
+          *ngFor="let user of cb.filteredItems(); let i = index"
+          role="option"
+          [id]="'opt-' + i"
+          [attr.aria-selected]="cb.isSelected(user)"
+          data-item
+          (click)="cb.toggleValue(user)"
+          (mouseenter)="cb.activeIndex.set(i)"
+          [class.bg-accent]="cb.isSelected(user)"
+          [class.bg-muted]="cb.isActive(i)"
+          class="px-2 py-1.5 rounded-sm cursor-pointer flex justify-between"
+        >
+          {{ user.name }}
+
+          <span *ngIf="cb.isSelected(user)">✔</span>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+  <!-- <div>
+    context menu
+    <div lmContextMenuTrigger [lmContextMenuTrigger]="menu" class="p-10 border rounded">
+      Right click me
+    </div>
+
+    <ng-template #menu>
+      <div lmContextMenuContent>
+        <button lmContextMenuItem>Copy</button>
+        <button lmContextMenuItem>Paste</button>
+
+        <div lmDropdownMenuSeparator></div>
+
+        <button lmContextMenuItem variant="destructive">Delete</button>
+      </div>
+    </ng-template>
+  </div> -->
   <div lmToggleGroup [(value)]="alignment" class="border p-1 rounded-lg">
     <button lmToggleItem value="left" variant="outline" size="lg" style="color: black">
       <svg lucideMoveLeft></svg>

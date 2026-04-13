@@ -1,0 +1,51 @@
+{
+  "name": "sheet",
+  "dependencies": ["@angular/cdk", "@lucide/angular"],
+  "files": [
+    {
+      "name": "sheet.service.ts",
+      "path": "ui/sheet/sheet.service.ts",
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet.variants.ts",
+      "path": "ui/sheet/sheet.variants.ts",
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet-content.component.ts",
+      "path": "ui/sheet/sheet-content.component.ts",
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet-trigger.directive.ts",
+      "path": "ui/sheet/sheet-trigger.directive.ts",
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet-header.directive.ts",
+      "path": "ui/sheet/sheet-header.directive.ts",
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet-title.directive.ts",
+      "path": "ui/sheet/sheet-title.directive.ts",
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet-description.directive.ts",
+      "path": "ui/sheet/sheet-description.directive.ts",
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet-footer.directive.ts",
+      "path": "ui/sheet/sheet-footer.directive.ts",
+      "type": "registry:ui"
+    },
+    {
+      "name": "index.ts",
+      "path": "ui/sheet/index.ts",
+      "type": "registry:ui"
+    }
+  ]
+}

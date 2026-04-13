@@ -6,6 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --ease-lumina: cubic-bezier(0.4, 0, 0.2, 1);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -339,4 +340,53 @@
 
 .animate-caret-blink {
   animation: caret-blink 1s infinite var(--ease-lumina);
+}
+
+.cdk-overlay-dark-backdrop {
+  @apply transition-opacity duration-300 ease-lumina;
+}
+
+.cdk-overlay-backdrop {
+  @apply fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0;
+}
+
+[data-state='closed'] {
+  animation-fill-mode: forwards !important;
+}
+
+.lm-navigation-menu-viewport {
+  /* Tells the browser to prepare the GPU for these changes */
+  will-change: width, height, left;
+  /* Ensures the container handles overflow gracefully during the resize */
+  overflow: hidden;
+}
+
+.lm-context-menu {
+  @apply animate-in fade-in zoom-in-95 duration-150;
+}
+
+/* smoother than dropdown (context menus feel faster) */
+.cdk-overlay-pane:has(.lm-context-menu) {
+  z-index: var(--lm-z-context-menu);
+}
+
+/* optional: subtle elevation difference */
+.lm-context-menu {
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.lm-context-menu [data-cdk-menu-item-highlighted] {
+  background: transparent;
+  color: inherit;
+}
+
+.lm-context-menu-item:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.lm-combobox-pane {
+  z-index: var(--lm-z-popover, 9999);
 }
